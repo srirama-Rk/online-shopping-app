@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- sets the zoom level to 100% initially -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Shopping Part - 1</title>
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgb(231, 233, 233);
+      font-family: Arial, sans-serif;
+    }
+
+    .onlineshopping-container {
+      max-width: 800px;
+      width: 100%;
+      margin: 10px auto;
+      padding: 10px;
+      background-color: white;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px 0 rgb(189, 189, 189);
+    }
+
+    h1 {
+      text-align: center;
+      color: red;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 10px 0;
+    }
+
+    /* Feedback badge */
+    #feedback {
+      font-size: 18px;
+      text-align: right;
+      position: fixed;
+      top: 10px;
+      right: 20px;
+      background-color: blue;
+      padding: 10px;
+      color: red;
+      border-bottom: 10px;
+      visibility: hidden;
+    }
+
+    /* Product / cart rows */
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 18px;
+      border: 2px solid black;
+      padding: 5px;
+      border-radius: 5px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .product-row p {
+      flex: 1;
+    }
+
+    /* Buttons */
+    button {
+      background-color: blue;
+      color: white;
+      font-size: 16px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background-color: orange;
+    }
+
+    #totalprice {
+      text-align: right;
+      margin-right: 10px;
+    }
+
+    /* ===== Responsive styles ===== */
+
+    /* Tablets and below */
+    @media (max-width: 768px) {
+      .onlineshopping-container {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+      }
+
+      .product-row {
+        flex-direction: column;
+        align-items: stretch;
+        font-size: 16px;
+      }
+
+      .product-row p {
+        margin-bottom: 8px;
+      }
+
+      .product-row button {
+        width: 100%;
+        font-size: 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+    }
+
+    /* Small phones */
+    @media (max-width: 480px) {
+      .onlineshopping-container {
+        padding: 8px;
+      }
+
+      .product-row {
+        font-size: 14px;
+      }
+
+      .product-row button {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      #totalprice {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="onlineshopping-container">
+    <p id="feedback">Feedback</p>
+
+    <h1>Online Shopping</h1>
+
+    <h2>Available Products</h2>
+    <div id="productsContainer">
+      <!-- product rows will be injected by script.js -->
+    </div>
+
+    <h2>My Cart</h2>
+    <div id="cartContainer">
+      <!-- cart rows will be injected by script.js -->
+    </div>
+
+    <h2 id="totalprice">Rs.0</h2>
+
+    <h2 style="font-size:30px; margin-bottom:15px; text-align:center; color:red;">Actions</h2>
+    <button id="sortbyprice">Sort cart by price</button>
+    <button id="ClearCart">Clear Cart</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
